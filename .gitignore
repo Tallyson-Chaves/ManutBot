@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.log
+db.sqlite3
+.env
+
+# Django
+/backend/mineracao_api/settings_local.py # Se você usou um arquivo de settings local
+/backend/mineracao_api/settings.py # Se você colocou senhas aqui (REMOVA AS SENHAS ANTES DE ENVIAR)
+
+# Node/Frontend
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Modelos de ML
+/models/*.pkl
+
+# Dados
+/data/*.csv

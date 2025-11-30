@@ -1,0 +1,26 @@
+# infra/docker-compose.yml
+
+version: '3.8'
+
+services:
+  # Serviço de Banco de Dados (PostgreSQL + TimescaleDB)
+  db:
+    # Imagem oficial do TimescaleDB, baseada no PostgreSQL
+    image: timescale/timescaledb:latest-pg16
+    container_name: manutbot_db
+    restart: always
+    environment:
+      # Variáveis de ambiente para configurar o PostgreSQL
+      POSTGRES_USER: user_manutbot
+      POSTGRES_PASSWORD: password_segura
+      POSTGRES_DB: db_manutbot
+    ports:
+      # Mapeia a porta 5432 do contêiner para a porta 5432
+      - "5432:5432"
+    volumes:
+      # Persistência dos dados: garante que os dados não sejam perdidos ao parar o contêiner
+      - postgres_data:/var/lib/postgresql/data/
+
+# Definição dos volumes persistentes
+volumes:
+  postgres_data:
